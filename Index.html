@@ -3,369 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>주의 만찬 — 학생 워크시트</title>
+    <title>교수자 가이드 - 주의 만찬</title>
     <style>
-        :root {
-            --primary: #4a6fa5;
-            --light: #f4f7fa;
-            --dark: #333;
-            --accent: #d9534f;
-        }
-        body {
-            font-family: 'Noto Sans KR', sans-serif;
-            background-color: var(--light);
-            color: var(--dark);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        header {
-            background-color: var(--primary);
-            color: white;
-            padding: 1rem 2rem;
-            text-align: center;
-        }
-        .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            flex: 1;
-        }
-        /* Navigation Steps */
-        .step-nav {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 1rem;
-        }
-        .step-btn {
-            background: none;
-            border: none;
-            font-weight: bold;
-            color: #ccc;
-            cursor: pointer;
-        }
-        .step-btn.active {
-            color: var(--primary);
-            border-bottom: 2px solid var(--primary);
-        }
-
-        /* Form Elements */
-        .form-section {
-            display: none; /* Hidden by default */
-        }
-        .form-section.active {
-            display: block; /* Show active section */
-        }
-        h2 { border-left: 5px solid var(--primary); padding-left: 10px; color: var(--primary); }
-        label { display: block; margin-top: 1rem; font-weight: bold; }
-        input[type="text"], textarea, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 1rem;
-        }
-        textarea { height: 100px; resize: vertical; }
+        :root { --primary: #2c3e50; --secondary: #27ae60; --light: #ecf0f1; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #ddd; color: #333; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: var(--primary); color: white; padding: 1.5rem; }
+        .container { max-width: 900px; margin: 2rem auto; background: white; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         
-        .radio-group {
-            margin-top: 10px;
-            display: flex;
-            gap: 15px;
-        }
-
-        /* Matrix Table */
-        .matrix-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-        }
-        .matrix-table th, .matrix-table td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            vertical-align: top;
-        }
-        .matrix-table th { background: #eee; }
-
-        /* Reference Accordion */
-        .reference-box {
-            margin-top: 3rem;
-            background: #eef2f7;
-            padding: 1rem;
-            border-radius: 5px;
-            font-size: 0.9rem;
-        }
-        .ref-toggle {
-            cursor: pointer;
-            color: var(--primary);
-            font-weight: bold;
-            text-decoration: underline;
-        }
-        .ref-content { display: none; margin-top: 1rem; }
-
-        /* Buttons */
-        .btn-container {
-            margin-top: 2rem;
-            display: flex;
-            justify-content: space-between;
-        }
-        button.action-btn {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        button.secondary { background-color: #999; }
+        .section-title { border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; color: var(--primary); display: flex; justify-content: space-between; align-items: center;}
+        .section-badge { background: var(--primary); color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; text-transform: uppercase;}
         
-        @media print {
-            .step-nav, .btn-container, .reference-box { display: none; }
-            .form-section { display: block !important; margin-bottom: 3rem; page-break-inside: avoid; }
-            input, textarea { border: none; border-bottom: 1px solid #000; resize: none; }
-        }
+        /* Guide Boxes */
+        .answer-key { background-color: #e8f8f5; border-left: 5px solid var(--secondary); padding: 15px; margin-bottom: 20px; }
+        .discussion-cue { background-color: #fef9e7; border-left: 5px solid #f1c40f; padding: 15px; margin-bottom: 20px; }
+        .deep-dive { background-color: #f4f6f7; border: 1px dashed #bdc3c7; padding: 15px; font-size: 0.9rem; color: #555; }
+
+        h3 { margin-top: 0; color: var(--secondary); font-size: 1.1rem; }
+        ul { margin: 5px 0 10px 20px; padding: 0; }
+        li { margin-bottom: 5px; }
+
+        .nav-buttons { position: sticky; top: 0; background: white; padding: 10px 0; border-bottom: 1px solid #eee; margin-bottom: 20px; z-index: 100; display: flex; gap: 10px;}
+        .nav-btn { padding: 8px 15px; border: 1px solid #ccc; background: white; cursor: pointer; border-radius: 20px; font-size: 0.9rem;}
+        .nav-btn:hover { background: var(--light); }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>주의 만찬 (The Lord's Supper)</h1>
-    <p>기억 → 재‑결속 → 정의로 형성된 교제 → 증언</p>
+    <h1>🎓 교수자 가이드: 주의 만찬</h1>
+    <p>수업 흐름, 정답표, 심화 토론 질문 포함</p>
 </header>
 
 <div class="container">
     
-    <div class="step-nav">
-        <button class="step-btn active" onclick="showStep(1)">1. 기본 정보</button>
-        <button class="step-btn" onclick="showStep(2)">A. Active</button>
-        <button class="step-btn" onclick="showStep(3)">B. Interactive</button>
-        <button class="step-btn" onclick="showStep(4)">C. Map</button>
-        <button class="step-btn" onclick="showStep(5)">D & E. 실천</button>
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="scrollToId('sec-goals')">목표</button>
+        <button class="nav-btn" onclick="scrollToId('sec-active')">A. 정의 (Active)</button>
+        <button class="nav-btn" onclick="scrollToId('sec-discuss')">B. 토론 (Interactive)</button>
+        <button class="nav-btn" onclick="scrollToId('sec-map')">C. 지도 (Constructive)</button>
+        <button class="nav-btn" onclick="scrollToId('sec-case')">D/E. 사례 & 실천</button>
     </div>
 
-    <div id="step-1" class="form-section active">
-        <h2>수업 참여자 정보</h2>
-        <label>이름</label>
-        <input type="text" id="student-name" placeholder="이름을 입력하세요">
-        <label>팀</label>
-        <input type="text" id="team-name" placeholder="팀 이름">
-        <label>날짜</label>
-        <input type="date" id="class-date">
+    <div id="sec-goals" style="margin-bottom: 40px;">
+        <div class="section-title">
+            <h2>수업 개요 & 목표</h2>
+            <span class="section-badge">Intro</span>
+        </div>
+        <div class="discussion-cue">
+            <h3>🗣 오프닝 멘트 제안</h3>
+            <p>"우리가 매주 행하는 성찬은 단순한 예식이 아닙니다. 그것은 과거를 기억하고, 현재 한 몸을 이루며, 미래의 하나님 나라를 미리 맛보는(foretaste) 급진적인 정치 행위입니다. 오늘 우리는 그 지도를 함께 그려봅니다."</p>
+        </div>
+    </div>
 
-        <div style="background: #fff3cd; padding: 15px; margin-top: 20px; border-radius: 5px;">
-            <strong>수업 목표:</strong>
+    <div id="sec-active">
+        <div class="section-title">
+            <h2>A. Active: 정의와 기억</h2>
+            <span class="section-badge">5-10 min</span>
+        </div>
+        
+        <div class="answer-key">
+            <h3>✅ 정답 가이드 (Answer Key)</h3>
             <ul>
-                <li>아나므네시스(기억)와 코이노니아(교제)를 설명할 수 있다.</li>
-                <li>기억–교제–소망과 정의–환대–섬김–소망을 연결한 종합 지도를 만든다.</li>
-                <li>이번 주에 실행할 구체적 실천 1가지를 약속한다.</li>
+                <li><strong>아나므네시스(Anamnesis):</strong> 단순 회상이 아닌, 과거의 구원 사건을 '지금 여기'로 불러와 효력을 발생시키는 <strong>재현(Re-presentation)</strong>.</li>
+                <li><strong>코이노니아(Koinonia):</strong> 그리스도의 피와 몸에 '참여'함이자, 형제 자매와 물질/삶을 나누는 <strong>교제/공유</strong>.</li>
+                <li><strong>네 동사 순서:</strong> ①가지사(Took) → ②축사/감사(Blessed/Gave Thanks) → ③떼어(Broke) → ④주사(Gave).</li>
+                <li><strong>빈칸 채우기:</strong> "그가 <strong>오실 때</strong>까지." (재림/종말론적 소망)</li>
             </ul>
         </div>
-    </div>
-
-    <div id="step-2" class="form-section">
-        <h2>A. Active (기억과 정의)</h2>
-        <p>노트 없이 답하고 자기평가 해보세요.</p>
-        
-        <label>1. 아나므네시스(기억/기념) 정의:</label>
-        <input type="text" placeholder="정의를 입력하세요">
-
-        <label>2. 코이노니아(교제/참여) 정의:</label>
-        <input type="text" placeholder="정의를 입력하세요">
-
-        <label>3. 성찬의 네 동사 순서 (Drag & Drop 대신 숫자로 순서를 적으세요: 가지심, 감사하심, 떼심, 말씀하심):</label>
-        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:10px; margin-top:5px;">
-            <input type="text" placeholder="1단계">
-            <input type="text" placeholder="2단계">
-            <input type="text" placeholder="3단계">
-            <input type="text" placeholder="4단계">
-        </div>
-
-        <label>4. 문장 완성 (고전 11): "이것을 행하여 나를 기념하라... 그가 _____까지."</label>
-        <input type="text" placeholder="빈칸 채우기">
-
-        <label>5. 자기평가 (0-3점):</label>
-        <div class="radio-group">
-            <label><input type="radio" name="self-eval" value="0"> 0 (모름)</label>
-            <label><input type="radio" name="self-eval" value="1"> 1</label>
-            <label><input type="radio" name="self-eval" value="2"> 2</label>
-            <label><input type="radio" name="self-eval" value="3"> 3 (자신있음)</label>
-        </div>
-        <input type="text" placeholder="나의 공백(부족한 점)은?">
-    </div>
-
-    <div id="step-3" class="form-section">
-        <h2>B. Interactive (토론)</h2>
-        <p><strong>질문:</strong> "'나를 기억하라'는 인지(머리) 이상을 요구한다면, 그것은 공동체/몸/실천에서 무엇을 뜻하는가?"</p>
-        
-        <div style="border-left: 3px solid #ccc; padding-left: 10px; margin-bottom: 20px;">
-            <h3>1라운드 (나의 주장)</h3>
-            <label>주장 1 & 근거:</label>
-            <textarea placeholder="예: 본문은 __을 말하므로 우리는 __를 행한다."></textarea>
-            <label>주장 2 & 근거:</label>
-            <textarea></textarea>
-        </div>
-
-        <div style="border-left: 3px solid var(--accent); padding-left: 10px;">
-            <h3>2라운드 (역할 교대 / 다른 팀원의 주장)</h3>
-            <label>주장 3 & 근거:</label>
-            <textarea></textarea>
-            <label>주장 4 & 근거:</label>
-            <textarea></textarea>
+        <div class="deep-dive">
+            <strong>🔍 심화 (E3 문학적 순서):</strong> 눅 22장과 고전 11장의 차이점은? (누가는 유월절 식사 맥락을 더 강조하며, 바울은 교회 공동체의 분열 상황에서의 '심판' 기능을 더 강조함).
         </div>
     </div>
 
-    <div id="step-4" class="form-section">
-        <h2>C. Interactive → Constructive (종합 지도)</h2>
+    <div id="sec-discuss">
+        <div class="section-title">
+            <h2>B. Interactive: 몸의 실천</h2>
+            <span class="section-badge">15-20 min</span>
+        </div>
         
-        <table class="matrix-table">
-            <thead>
-                <tr>
-                    <th>주제</th>
-                    <th>정의</th>
-                    <th>핵심 본문</th>
-                    <th>실천 1가지</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>기억</strong></td>
-                    <td><input type="text"></td>
-                    <td><input type="text"></td>
-                    <td><input type="text"></td>
-                </tr>
-                <tr>
-                    <td><strong>교제</strong></td>
-                    <td><input type="text"></td>
-                    <td><input type="text"></td>
-                    <td><input type="text"></td>
-                </tr>
-                <tr>
-                    <td><strong>소망</strong></td>
-                    <td><input type="text"></td>
-                    <td><input type="text"></td>
-                    <td><input type="text"></td>
-                </tr>
-                <tr>
-                    <td><strong>정의/환대</strong></td>
-                    <td><input type="text"></td>
-                    <td><input type="text"></td>
-                    <td><input type="text"></td>
-                </tr>
-            </tbody>
+        <div class="discussion-cue">
+            <h3>🗣 진행 가이드: 피시볼(Fishbowl) 토론</h3>
+            <p>1. 안쪽 원 4명은 '기억'이 어떻게 '윤리적 행동'이 되는지 논쟁합니다.<br>
+            2. 바깥 원은 경청하며 메모합니다.<br>
+            3. <strong>핵심 질문:</strong> "단지 머리로 십자가를 생각하는 것과, 몸으로 십자가를 기억하는 것은 어떻게 다른가?"</p>
+        </div>
+        <div class="answer-key">
+            <h3>💡 신학적 포인트</h3>
+            <p>본문(고전 11:29)은 '주의 몸을 분별하지 못함'을 경고합니다. 여기서 몸은 '그리스도의 육체'인 동시에 <strong>'가난한 성도들(교회 공동체)'</strong>입니다. 따라서 가난한 자를 배제하고 먹는 성찬은, 그리스도를 기억하지 못하는 것입니다.</p>
+        </div>
+    </div>
+
+    <div id="sec-map">
+        <div class="section-title">
+            <h2>C. Constructive: 종합 지도 (Matrix)</h2>
+            <span class="section-badge">15 min</span>
+        </div>
+        
+        
+
+        <table style="width:100%; border-collapse: collapse; margin-bottom: 20px;">
+            <tr style="background:#eee;"><th>주제</th><th>핵심 본문</th><th>연결 개념 (Teaching Point)</th></tr>
+            <tr>
+                <td><strong>기억 (Past)</strong></td>
+                <td>고전 11:23-25<br>눅 22:19</td>
+                <td>십자가 사건을 현재화함.<br>(희생 → 감사)</td>
+            </tr>
+            <tr>
+                <td><strong>교제 (Present)</strong></td>
+                <td>고전 10:16-17</td>
+                <td>한 떡 = 한 몸.<br>(사회적 계층 철폐)</td>
+            </tr>
+            <tr>
+                <td><strong>소망 (Future)</strong></td>
+                <td>사 25:6-9<br>고전 11:26</td>
+                <td>메시아 잔치의 선취(Foretaste).<br>(모든 눈물을 씻기심)</td>
+            </tr>
+            <tr>
+                <td><strong>정의/환대</strong></td>
+                <td>고전 11:33<br>("서로 기다리라")</td>
+                <td>굶주린 자를 기다리는 배려.<br>경제적 나눔.</td>
+            </tr>
         </table>
-        
-        <label>연결 (라벨 포함):</label>
-        <input type="text" placeholder="예: 한 떡 -> 한 몸, 과거-현재-미래 프레임">
-        
-        <label>외워서 기억나는 구절 적기:</label>
-        <input type="text">
+
+        <div class="deep-dive">
+            <strong>🔍 심화 (E9 상호본문):</strong> 이사야 25장의 "기름진 것과 오래 저장한 포도주"의 잔치는 죽음을 삼키는 승리의 잔치입니다. 성찬은 단순한 추모식이 아니라, 죽음을 이긴 <strong>축제</strong>의 성격을 가집니다.
+        </div>
     </div>
 
-    <div id="step-5" class="form-section">
-        <h2>D. 사례 연구: "식탁에서의 배제"</h2>
-        <p>상황: 어떤 교회가 새가족에게 성찬을 거부한다.</p>
+    <div id="sec-case">
+        <div class="section-title">
+            <h2>D & E. 적용과 파송</h2>
+            <span class="section-badge">Wrap-up</span>
+        </div>
         
-        <label>Q1. 신학적 실패 1가지 & 본문 연결:</label>
-        <textarea></textarea>
-        
-        <label>Q2. 회복 행동 1가지 (예전 + 실천):</label>
-        <textarea></textarea>
-
-        <hr>
-
-        <h2>E. 세상 다리 놓기 (약속)</h2>
-        <p><strong>짝 활동:</strong> "이번 주 일상 식사를 복음 선포로 바꾸는 사회적 실천 1가지를 쓰시오."</p>
-        
-        <label>나의 실천:</label>
-        <textarea placeholder="구체적인 행동"></textarea>
-        
-        <label>누구 / 어디 / 언제:</label>
-        <input type="text" placeholder="구체적인 대상과 시간">
-    </div>
-
-    <div class="btn-container">
-        <button class="action-btn secondary" id="prevBtn" onclick="changeStep(-1)">이전 (Prev)</button>
-        <button class="action-btn" id="nextBtn" onclick="changeStep(1)">다음 (Next)</button>
-    </div>
-
-    <div class="reference-box">
-        <div class="ref-toggle" onclick="toggleRef()">📚 주해 및 해석 질문 (참고자료 열기/닫기)</div>
-        <div id="refContent" class="ref-content">
-            <h3>주해 (Exegetical) 질문</h3>
+        <div class="answer-key">
+            <h3>📌 사례 연구 가이드 (배제된 식탁)</h3>
             <ul>
-                <li><strong>E1. 역사적 맥락:</strong> 고린도의 어떤 분열이 성찬 남용을 낳았는가?</li>
-                <li><strong>E2. 어휘:</strong> 아나므네시스와 코이노니아의 의미는?</li>
-                <li><strong>E3. 순서:</strong> 가지심 -> 감사하심 -> 떼심 -> 말씀하심</li>
-                <li><strong>E5. 몸 분별:</strong> 그리스도의 몸인가, 교회의 몸인가?</li>
+                <li><strong>문제 진단:</strong> 성찬을 '개인의 경건 도구'로 축소하고, 공동체적 '환대'를 잃어버림.</li>
+                <li><strong>회복 행동:</strong> 성찬 전 '평화의 인사' 복원, 성찬상 접근이 어려운 장애인을 위한 이동식 배찬, 비세례자를 위한 축복 기도 마련.</li>
             </ul>
-            <h3>해석 (Hermeneutical) 질문</h3>
-            <ul>
-                <li><strong>H1. 균열 명명:</strong> 우리 공동체의 배제 관행은?</li>
-                <li><strong>H4. 환대 설계:</strong> 장애, 알레르기 등 접근성 배려</li>
-                <li><strong>H5. 정의의 넘침:</strong> 예산/시간이 식탁 밖으로 흐르는가?</li>
-            </ul>
+        </div>
+        
+        <div class="discussion-cue">
+            <h3>🗣 파송 질문 (H6 공적 증언)</h3>
+            <p>"이번 주 당신의 식탁은 누구에게 열려 있습니까? 밥을 먹는 행위가 어떻게 복음 선포가 될 수 있습니까?"</p>
+        </div>
+        
+        <div class="deep-dive">
+            <strong>🔍 에큐메니컬 겸손 (H10):</strong> 교단마다 성찬의 이해(실재설, 기념설 등)는 다르지만, <strong>"빈부/인종/성별의 차별 없이 한 떡을 나눈다"</strong>는 윤리적 실천은 모든 전통이 동의하는 핵심입니다.
         </div>
     </div>
 
 </div>
 
 <script>
-    let currentStep = 1;
-    const totalSteps = 5;
-
-    function showStep(step) {
-        // Hide all sections
-        document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.step-btn').forEach(el => el.classList.remove('active'));
-
-        // Show specific step
-        document.getElementById('step-' + step).classList.add('active');
-        document.querySelectorAll('.step-btn')[step-1].classList.add('active');
-        
-        currentStep = step;
-        updateButtons();
+    function scrollToId(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
     }
-
-    function changeStep(n) {
-        if (currentStep + n > totalSteps) {
-            window.print(); // Print on finish
-            return;
-        }
-        if (currentStep + n < 1) return;
-        
-        showStep(currentStep + n);
-    }
-
-    function updateButtons() {
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-
-        if (currentStep === 1) prevBtn.style.visibility = 'hidden';
-        else prevBtn.style.visibility = 'visible';
-
-        if (currentStep === totalSteps) nextBtn.innerText = "완료 및 인쇄 (Print)";
-        else nextBtn.innerText = "다음 (Next)";
-    }
-
-    function toggleRef() {
-        const content = document.getElementById('refContent');
-        if (content.style.display === "block") {
-            content.style.display = "none";
-        } else {
-            content.style.display = "block";
-        }
-    }
-
-    // Initialize
-    updateButtons();
 </script>
 
 </body>
