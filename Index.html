@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주의 만찬 — 학생 워크시트</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --light: #f4f7fa;
+            --dark: #333;
+            --accent: #d9534f;
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+        /* Navigation Steps */
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 1rem;
+        }
+        .step-btn {
+            background: none;
+            border: none;
+            font-weight: bold;
+            color: #ccc;
+            cursor: pointer;
+        }
+        .step-btn.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* Form Elements */
+        .form-section {
+            display: none; /* Hidden by default */
+        }
+        .form-section.active {
+            display: block; /* Show active section */
+        }
+        h2 { border-left: 5px solid var(--primary); padding-left: 10px; color: var(--primary); }
+        label { display: block; margin-top: 1rem; font-weight: bold; }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        textarea { height: 100px; resize: vertical; }
+        
+        .radio-group {
+            margin-top: 10px;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Matrix Table */
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .matrix-table th, .matrix-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            vertical-align: top;
+        }
+        .matrix-table th { background: #eee; }
+
+        /* Reference Accordion */
+        .reference-box {
+            margin-top: 3rem;
+            background: #eef2f7;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        .ref-toggle {
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .ref-content { display: none; margin-top: 1rem; }
+
+        /* Buttons */
+        .btn-container {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        button.action-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button.secondary { background-color: #999; }
+        
+        @media print {
+            .step-nav, .btn-container, .reference-box { display: none; }
+            .form-section { display: block !important; margin-bottom: 3rem; page-break-inside: avoid; }
+            input, textarea { border: none; border-bottom: 1px solid #000; resize: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>주의 만찬 (The Lord's Supper)</h1>
+    <p>기억 → 재‑결속 → 정의로 형성된 교제 → 증언</p>
+</header>
+
+<div class="container">
+    
+    <div class="step-nav">
+        <button class="step-btn active" onclick="showStep(1)">1. 기본 정보</button>
+        <button class="step-btn" onclick="showStep(2)">A. Active</button>
+        <button class="step-btn" onclick="showStep(3)">B. Interactive</button>
+        <button class="step-btn" onclick="showStep(4)">C. Map</button>
+        <button class="step-btn" onclick="showStep(5)">D & E. 실천</button>
+    </div>
+
+    <div id="step-1" class="form-section active">
+        <h2>수업 참여자 정보</h2>
+        <label>이름</label>
+        <input type="text" id="student-name" placeholder="이름을 입력하세요">
+        <label>팀</label>
+        <input type="text" id="team-name" placeholder="팀 이름">
+        <label>날짜</label>
+        <input type="date" id="class-date">
+
+        <div style="background: #fff3cd; padding: 15px; margin-top: 20px; border-radius: 5px;">
+            <strong>수업 목표:</strong>
+            <ul>
+                <li>아나므네시스(기억)와 코이노니아(교제)를 설명할 수 있다.</li>
+                <li>기억–교제–소망과 정의–환대–섬김–소망을 연결한 종합 지도를 만든다.</li>
+                <li>이번 주에 실행할 구체적 실천 1가지를 약속한다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="step-2" class="form-section">
+        <h2>A. Active (기억과 정의)</h2>
+        <p>노트 없이 답하고 자기평가 해보세요.</p>
+        
+        <label>1. 아나므네시스(기억/기념) 정의:</label>
+        <input type="text" placeholder="정의를 입력하세요">
+
+        <label>2. 코이노니아(교제/참여) 정의:</label>
+        <input type="text" placeholder="정의를 입력하세요">
+
+        <label>3. 성찬의 네 동사 순서 (Drag & Drop 대신 숫자로 순서를 적으세요: 가지심, 감사하심, 떼심, 말씀하심):</label>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:10px; margin-top:5px;">
+            <input type="text" placeholder="1단계">
+            <input type="text" placeholder="2단계">
+            <input type="text" placeholder="3단계">
+            <input type="text" placeholder="4단계">
+        </div>
+
+        <label>4. 문장 완성 (고전 11): "이것을 행하여 나를 기념하라... 그가 _____까지."</label>
+        <input type="text" placeholder="빈칸 채우기">
+
+        <label>5. 자기평가 (0-3점):</label>
+        <div class="radio-group">
+            <label><input type="radio" name="self-eval" value="0"> 0 (모름)</label>
+            <label><input type="radio" name="self-eval" value="1"> 1</label>
+            <label><input type="radio" name="self-eval" value="2"> 2</label>
+            <label><input type="radio" name="self-eval" value="3"> 3 (자신있음)</label>
+        </div>
+        <input type="text" placeholder="나의 공백(부족한 점)은?">
+    </div>
+
+    <div id="step-3" class="form-section">
+        <h2>B. Interactive (토론)</h2>
+        <p><strong>질문:</strong> "'나를 기억하라'는 인지(머리) 이상을 요구한다면, 그것은 공동체/몸/실천에서 무엇을 뜻하는가?"</p>
+        
+        <div style="border-left: 3px solid #ccc; padding-left: 10px; margin-bottom: 20px;">
+            <h3>1라운드 (나의 주장)</h3>
+            <label>주장 1 & 근거:</label>
+            <textarea placeholder="예: 본문은 __을 말하므로 우리는 __를 행한다."></textarea>
+            <label>주장 2 & 근거:</label>
+            <textarea></textarea>
+        </div>
+
+        <div style="border-left: 3px solid var(--accent); padding-left: 10px;">
+            <h3>2라운드 (역할 교대 / 다른 팀원의 주장)</h3>
+            <label>주장 3 & 근거:</label>
+            <textarea></textarea>
+            <label>주장 4 & 근거:</label>
+            <textarea></textarea>
+        </div>
+    </div>
+
+    <div id="step-4" class="form-section">
+        <h2>C. Interactive → Constructive (종합 지도)</h2>
+        
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th>주제</th>
+                    <th>정의</th>
+                    <th>핵심 본문</th>
+                    <th>실천 1가지</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>기억</strong></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td><strong>교제</strong></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td><strong>소망</strong></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td><strong>정의/환대</strong></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <label>연결 (라벨 포함):</label>
+        <input type="text" placeholder="예: 한 떡 -> 한 몸, 과거-현재-미래 프레임">
+        
+        <label>외워서 기억나는 구절 적기:</label>
+        <input type="text">
+    </div>
+
+    <div id="step-5" class="form-section">
+        <h2>D. 사례 연구: "식탁에서의 배제"</h2>
+        <p>상황: 어떤 교회가 새가족에게 성찬을 거부한다.</p>
+        
+        <label>Q1. 신학적 실패 1가지 & 본문 연결:</label>
+        <textarea></textarea>
+        
+        <label>Q2. 회복 행동 1가지 (예전 + 실천):</label>
+        <textarea></textarea>
+
+        <hr>
+
+        <h2>E. 세상 다리 놓기 (약속)</h2>
+        <p><strong>짝 활동:</strong> "이번 주 일상 식사를 복음 선포로 바꾸는 사회적 실천 1가지를 쓰시오."</p>
+        
+        <label>나의 실천:</label>
+        <textarea placeholder="구체적인 행동"></textarea>
+        
+        <label>누구 / 어디 / 언제:</label>
+        <input type="text" placeholder="구체적인 대상과 시간">
+    </div>
+
+    <div class="btn-container">
+        <button class="action-btn secondary" id="prevBtn" onclick="changeStep(-1)">이전 (Prev)</button>
+        <button class="action-btn" id="nextBtn" onclick="changeStep(1)">다음 (Next)</button>
+    </div>
+
+    <div class="reference-box">
+        <div class="ref-toggle" onclick="toggleRef()">📚 주해 및 해석 질문 (참고자료 열기/닫기)</div>
+        <div id="refContent" class="ref-content">
+            <h3>주해 (Exegetical) 질문</h3>
+            <ul>
+                <li><strong>E1. 역사적 맥락:</strong> 고린도의 어떤 분열이 성찬 남용을 낳았는가?</li>
+                <li><strong>E2. 어휘:</strong> 아나므네시스와 코이노니아의 의미는?</li>
+                <li><strong>E3. 순서:</strong> 가지심 -> 감사하심 -> 떼심 -> 말씀하심</li>
+                <li><strong>E5. 몸 분별:</strong> 그리스도의 몸인가, 교회의 몸인가?</li>
+            </ul>
+            <h3>해석 (Hermeneutical) 질문</h3>
+            <ul>
+                <li><strong>H1. 균열 명명:</strong> 우리 공동체의 배제 관행은?</li>
+                <li><strong>H4. 환대 설계:</strong> 장애, 알레르기 등 접근성 배려</li>
+                <li><strong>H5. 정의의 넘침:</strong> 예산/시간이 식탁 밖으로 흐르는가?</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    function showStep(step) {
+        // Hide all sections
+        document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.step-btn').forEach(el => el.classList.remove('active'));
+
+        // Show specific step
+        document.getElementById('step-' + step).classList.add('active');
+        document.querySelectorAll('.step-btn')[step-1].classList.add('active');
+        
+        currentStep = step;
+        updateButtons();
+    }
+
+    function changeStep(n) {
+        if (currentStep + n > totalSteps) {
+            window.print(); // Print on finish
+            return;
+        }
+        if (currentStep + n < 1) return;
+        
+        showStep(currentStep + n);
+    }
+
+    function updateButtons() {
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        if (currentStep === 1) prevBtn.style.visibility = 'hidden';
+        else prevBtn.style.visibility = 'visible';
+
+        if (currentStep === totalSteps) nextBtn.innerText = "완료 및 인쇄 (Print)";
+        else nextBtn.innerText = "다음 (Next)";
+    }
+
+    function toggleRef() {
+        const content = document.getElementById('refContent');
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+
+    // Initialize
+    updateButtons();
+</script>
+
+</body>
+</html>
